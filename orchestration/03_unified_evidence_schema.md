@@ -9,7 +9,7 @@ Every finding in a multi-pack run carries **one canonical severity (`P0–P3` + 
 | Canonical | `core/04` | `redteam_crash_audit/` | `fullstack_verify/` | Meaning / release impact |
 | --- | --- | --- | --- | --- |
 | **`P0`** | `P0` (Critical) | `Critical` | `CRITICAL` | Critical-rule violation; fabricated data presented as real; severe unauthorized access/cross-tenant breach; secret leak; direct money/data loss; no backup/recovery on stateful prod app; core startup crash or broken release build. **Blocks release.** |
-| **`P1`** | `P1` (High) | `High` | `HIGH` | Serious security, correctness, data-integrity, or repeated crash defect with meaningful impact or limited workaround; unfinished production-connected mock; missing critical operational gate (e.g., auth/RLS/rate-limit/error-tracking gap on exposed app). **Blocks `PRODUCTION READY` unless explicitly fixed/re-verified.** |
+| **`P1`** | `P1` (High) | `High` | `HIGH` | Serious security, correctness, data-integrity, or repeated crash defect with meaningful impact or limited workaround; unfinished production-connected mock; missing critical operational gate (e.g., auth/RLS/rate-limit/error-tracking gap on exposed app). **Blocks `PRODUCTION READY` while open (no partial P1 exceptions).** |
 | **`P2`** | `P2` (Medium) | `Medium` | `MEDIUM` | Material but bounded performance, UX, maintainability, or non-critical workflow/structure issue. Documented with roadmap priority. |
 | **`P3`** | `P3` (Low) | `Low` | `LOW` | Minor defect, naming/cleanup, or defense-in-depth hardening gap with limited impact. |
 | **`INFO`** | Observation (non-scoring) | `Info` | Advisory note | Verified observation or optional improvement with no demonstrated defect or exploitability. Excluded from defect blocker counts. |

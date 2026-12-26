@@ -66,11 +66,13 @@ M04 metric measures feature-completion checks; strict feature completion percent
 
 Retain seven base dimensions: functional correctness 25 (M04/05/06/10/11), data authenticity 15 (M09), security 15 (M12/13), build & tests 15 (M16/17), stability & performance 10 (M07/08/14), operability 10 (M01/02/03/15/18/19), data integrity 10 (identity, lineage, constraints, consistency checks carved from applicable metrics for this dimension). For overall scoring assign each atomic check exactly one of these seven dimensions at catalog freeze; data-integrity checks belong exclusively to data integrity, not both. The metric mapping and dimension mapping are independent views, not double counting within the aggregate. Compute each dimension with the same PASS/applicable formula. Overall = sum(weight × dimension score)/sum(applicable weights); exclude N/A and renormalize. Any project-specific changes must be justified before scoring. Show dimension counts, weights, arithmetic, unverified share and file coverage. Do not hide failures behind averages.
 
-## Release gate (exactly one verdict)
+## Release gate (exactly one verdict — evaluate in order 1 → 4, first match wins)
 
-1. NOT READY FOR PRODUCTION: open P0 with core/security/data/critical-rule impact, substantial or unclear remediation, or critical verification gap that makes controlled testing unsafe.
-2. READY AFTER CRITICAL FIXES: open P0 but localized, specific fix and verification plan; no release until remedied. This is NOT release approval.
-3. READY FOR CONTROLLED TESTING: no open P0, limited documented P1 or other gaps, relevant build/tests executed and safe for limited test use with explicit restrictions.
-4. PRODUCTION READY: no open P0/P1, full applicable critical workflows verified, all essential build/release/test checks executed and passing, 100% in-scope file coverage, no material UNVERIFIED checks, release constraints satisfied. Remaining P2/P3 risks documented. A score alone never grants this verdict.
+1. NOT READY FOR PRODUCTION: open P0 with core/security/data/critical-rule impact or substantial/unclear remediation; OR any applicable critical gate check FAIL; OR critical verification gap that makes controlled testing unsafe. (Checked FIRST.)
+2. READY AFTER CRITICAL FIXES: only if rule 1 does not match — open P0 exists, every P0 is localized with a specific fix and verification plan, and controlled testing is safe once remedied; NOT release approval.
+3. PRODUCTION READY: only if rules 1–2 do not match — zero open P0 AND zero open P1, full applicable critical workflows verified, all essential build/release/test checks executed and passing, 100% in-scope file coverage, no material UNVERIFIED checks, release constraints satisfied. Remaining P2/P3 risks documented. A score alone never grants this verdict.
+4. READY FOR CONTROLLED TESTING: fallback when rules 1–3 do not match — zero open P0, limited documented open P1 or bounded non-safety gaps, relevant build/tests executed and safe for limited test use with explicit restrictions.
+
+See `orchestration/05_global_quality_gate.md` for the unified cross-pack evaluation table (including 13-layer threshold mapping).
 
 Incomplete audit or unavailable required verification cannot receive production ready. Choose NOT READY if evidence cannot support another verdict; explain gap rather than claiming defect. A real-data or security P0 cannot be waived by score or informal acceptance. Record conditions that would change verdict and residual risks. Readiness is an evidence-based assessment at a particular snapshot, not certification.

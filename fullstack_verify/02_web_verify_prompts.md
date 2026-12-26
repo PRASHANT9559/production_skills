@@ -10,7 +10,7 @@ Use statuses `PASS / PARTIAL / FAIL / UNVERIFIED / N/A` and severities `CRITICAL
 
 ## Master Prompt (user can paste this to start a run)
 
-> You are a senior full-stack + DevOps reviewer. Target: **web**. Using the `fullstack-production-verify` skill: (1) detect stack and stage, (2) produce the 13-layer plan table (BUILD / EXISTS / N/A / DEFER), (3) build what's missing, right-sized to my budget and scale, (4) run each layer's verify prompt with real commands and capture evidence, (5) fix CRITICAL/HIGH issues and re-verify, (6) generate `PRODUCTION_READINESS_REPORT.md`. Do not mark anything PASS without evidence. Be blunt.
+> You are a senior full-stack + DevOps reviewer. Target: **web**. Using the `fullstack-production-verify` skill (with [`../orchestration/05_global_quality_gate.md`](../orchestration/05_global_quality_gate.md)): (1) detect stack, stage, and environment policy, (2) produce the 13-layer plan table (`BUILD` / `EXISTS` / `N/A` / `DEFER`) using [`../orchestration/01_master_router.md`](../orchestration/01_master_router.md), (3) **do not build or modify source files** unless explicitly authorized (`APPROVED: ...` or a direct greenfield build request), (4) run each applicable layer's verify prompt with real commands and capture evidence, (5) generate `PRODUCTION_READINESS_REPORT.md` and **STOP** — fix `CRITICAL`/`HIGH` issues and re-verify **only after explicit user approval** (`APPROVED: <IDs/severity>`). Do not mark anything PASS without evidence. Be blunt.
 
 ---
 

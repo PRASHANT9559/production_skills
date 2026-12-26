@@ -32,7 +32,7 @@ Do **not** mix report schemas, scores, or verdicts across packs without an expli
 | Deliverable | `production_audit.md` | `AUDIT_REPORT.md` | `PRODUCTION_READINESS_REPORT.md` |
 | Severity scale | `P0` / `P1` / `P2` / `P3` | `Critical` / `High` / `Medium` / `Low` / `Info` | `CRITICAL` / `HIGH` / `MEDIUM` / `LOW` |
 | Status vocabulary | `PASS / FAIL / UNVERIFIED / N/A` | `REPRODUCED / PROVEN_BY_CODE / VERIFIED_CONFIGURATION / NEEDS_VERIFICATION / BLOCKED / NOT_APPLICABLE` | `PASS / PARTIAL / FAIL / UNVERIFIED / N/A` |
-| Gate / verdict | 4 verdicts + 20 metrics + 7-dim weighted score | Confirmed counts + attack chains + quality gate | 3 verdicts (strict ≥90% + all applicable critical layers PASS, no open CRITICAL/blocking HIGH, no material UNVERIFIED) |
+| Gate / verdict | 4 verdicts + 20 metrics + 7-dim weighted score | Confirmed counts + attack chains + quality gate | 3 verdicts (first-match-wins; strict ≥90% + all applicable critical layers PASS, zero open CRITICAL/HIGH, no material UNVERIFIED) |
 | Best paired with | `domain_packs/A–T` | `03_discovery_and_prescan.md`, `06_crash_forensics.md` | `../domain_packs/B_backend_api.md`, `C_web_frontend.md`, `H_devops.md` |
 
 In restricted phone/Termux environments where builds, device tests, or network/cloud commands cannot run, mark those checks `UNVERIFIED` and provide the exact commands for the user to run on an authorized machine.

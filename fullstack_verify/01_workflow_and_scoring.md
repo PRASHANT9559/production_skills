@@ -67,11 +67,13 @@ Follow **Part C — Report Template**. Write `PRODUCTION_READINESS_REPORT.md` in
 **Secondary partial-credit view (display only, never primary):** `PARTIAL=0.5` → label explicitly as secondary.
 A high percentage **never** overrides a failed or unverified critical gate. See [`../orchestration/05_global_quality_gate.md`](../orchestration/05_global_quality_gate.md).
 
-| Verdict | Rule |
-|---------|------|
-| **PRODUCTION-READY** | Strict ≥ 90% AND zero open `CRITICAL` or release-blocking `HIGH` AND **all applicable critical/gate layers `PASS`** (not only L3/L4/L8/L13 — also every applicable profile-critical layer such as L1/L2/L5/L7/L9/L12) AND zero material `UNVERIFIED` checks |
-| **BETA / SOFT-LAUNCH ONLY** | 70–89% (or ≥ 90% with non-critical gap/`UNVERIFIED`), no open `CRITICAL`, limited documented risk |
-| **NOT READY** | < 70% OR any open `CRITICAL` OR any applicable core gate (`L3`/`L4`/`L8`/`L13` or profile equivalent) is `FAIL` |
+Evaluate **in order 1 → 3 (first match wins)** per [`../orchestration/05_global_quality_gate.md`](../orchestration/05_global_quality_gate.md):
+
+| Order | Verdict | Rule |
+|-------|---------|------|
+| **1** | **NOT READY** | Any open `CRITICAL` (if localized with clear fix plan and no other Rule 1 trigger, note unified verdict **`READY AFTER CRITICAL FIXES`**) OR any applicable core gate (`L3`/`L4`/`L8`/`L13` or profile equivalent) is `FAIL` OR strict score < 70% OR critical `UNVERIFIED` gaps make controlled testing unsafe |
+| **2** | **PRODUCTION-READY** | _Only if Rule 1 did not match._ Strict ≥ 90% AND zero open `CRITICAL` AND **zero open `HIGH`** AND **all applicable critical/gate layers `PASS`** (every applicable profile-critical layer, not only L3/L4/L8/L13) AND zero material `UNVERIFIED` checks |
+| **3** | **BETA / SOFT-LAUNCH ONLY** | _Fallback only if Rules 1 & 2 did not match._ Zero open `CRITICAL`, limited documented open `HIGH` or bounded non-safety `UNVERIFIED` gaps, explicit restrictions stated |
 
 ## Tone
 
