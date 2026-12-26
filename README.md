@@ -1,4 +1,4 @@
-# Universal Production Audit Pack — v2.0
+# Universal Production Audit Pack
 
 A modular, evidence-first engineering audit playbook for AI coding agents and human reviewers. This is a portable Markdown bundle, not an installed skill, executable plugin, or application source code. It supports mobile, desktop, web, backend, native, offline-first, AI, CLI, embedded and other project types.
 

@@ -21,11 +21,11 @@ Modular split of [`verify-SKILL.md`](../reference/fullstack_verify_original.md) 
 
 Original file (byte-for-byte backup): [../reference/fullstack_verify_original.md](../reference/fullstack_verify_original.md).
 
-## Coexistence with Production Audit v2.0 & Red Team & Crash Audit
+## Coexistence with Production Audit & Red Team & Crash Audit
 
 Do **not** mix report schemas, scores, or verdicts across packs without an explicit mapping table.
 
-| Aspect | Production Audit v2.0 (`../core/`) | Red Team & Crash Audit (`../redteam_crash_audit/`) | Full-Stack Verify (`./`) |
+| Aspect | Production Audit (`../core/`) | Red Team & Crash Audit (`../redteam_crash_audit/`) | Full-Stack Verify (`./`) |
 | --- | --- | --- | --- |
 | Primary focus | Full codebase audit (all files, T001–T100) | Flutter red-team security & crash forensics | 13-layer infra/ops/launch verification (web/app) |
 | Default mode | `AUDIT_ONLY` (STOP before fix) | Audit only | Build + Verify + Fix loop (disable fix in audit-only) |

@@ -1,6 +1,6 @@
 # Red Team & Crash Forensics Audit Pack (Modular) — v1.0-hybrid
 
-Modular split of [`AEGIS_UNIVERSAL_HYBRID_AUDIT_PROMPT.md`](../reference/redteam_crash_audit_original.md) (merged from `UNIVERSAL_FLUTTER_RED_TEAM_AUDIT_PROMPT.md` + `REDTEAM_AUDIT_PROMPT.md` / AEGIS-RT), packaged in this repository without modifying the Universal Production Audit v2.0 core.
+Modular split of [`AEGIS_UNIVERSAL_HYBRID_AUDIT_PROMPT.md`](../reference/redteam_crash_audit_original.md) (merged from `UNIVERSAL_FLUTTER_RED_TEAM_AUDIT_PROMPT.md` + `REDTEAM_AUDIT_PROMPT.md` / AEGIS-RT), packaged in this repository without modifying the Universal Production Audit core.
 
 This add-on provides **Flutter/Dart-focused defensive red-team review**, **Mode B trace-driven & static crash forensics**, **deterministic regex pre-scan candidates**, **an Evidence Gate**, **conditional abuse-case domain modules (M1–M11)**, and **a staged JSON pipeline (Stages 0–6)** suitable for both full coding agents and small local models (3B–7B).
 
@@ -44,11 +44,11 @@ The original prompt (AEGIS-UNIVERSAL) was written for a restricted phone/Termux 
 - **When active** (on a restricted phone/Termux/NextGen environment, or whenever `AGENTS.md` / user instructions forbid execution): run static review and report writing only, and mark `flutter`, `dart`, `gradle`, `npm`, `pub get`, `dart analyze`, `flutter test`, `flutter build`, `flutter run`, `adb`, SQL execution, network downloads, and package installs as `BLOCKED`.
 - **When inactive** (on an authorized PC/CI environment where repository policy permits safe local read-only checks): follow the authorization gate in [08_execution_workflow.md](08_execution_workflow.md).
 
-## Coexistence with Universal Production Audit Pack v2.0
+## Coexistence with Universal Production Audit Pack
 
-Keep Universal Production Audit v2.0 (`core/01–05`, `modules/01–10`, `domain_packs/A–T`) and `redteam_crash_audit/` cleanly separated — do **not** mix their schemas or totals inside one report without mapping through [`../orchestration/03_unified_evidence_schema.md`](../orchestration/03_unified_evidence_schema.md).
+Keep Universal Production Audit (`core/01–05`, `modules/01–10`, `domain_packs/A–T`) and `redteam_crash_audit/` cleanly separated — do **not** mix their schemas or totals inside one report without mapping through [`../orchestration/03_unified_evidence_schema.md`](../orchestration/03_unified_evidence_schema.md).
 
-| Aspect | Production Audit v2.0 (`../core/`) | Red Team & Crash Audit (`./`) |
+| Aspect | Production Audit (`../core/`) | Red Team & Crash Audit (`./`) |
 | --- | --- | --- |
 | Primary focus | Universal multi-stack production readiness (all project types) | Flutter/Dart red-team security, functional & crash forensics (+ JSON pipeline) |
 | Default deliverable | `production_audit.md` | `AUDIT_REPORT.md` |
@@ -58,4 +58,4 @@ Keep Universal Production Audit v2.0 (`core/01–05`, `modules/01–10`, `domain
 | Finding IDs | `F-0001` | `SEC-001`, `CRASH-001`, `BUG-001`, `BUILD-001`, `DATA-001`, `PERF-001`, `UX-001`, `MAINT-001` |
 | Domain extensions | `../domain_packs/A–T` (20 packs) | [05_domain_modules.md](05_domain_modules.md) (`M1–M11` + MASVS baseline) |
 
-When running a **combined** audit, pick **one** primary report schema (usually Production Audit v2.0 `production_audit.md` for full-repo release gating) and pull in Red Team & Crash Audit files selectively as specialist supplements (e.g., [03_discovery_and_prescan.md](03_discovery_and_prescan.md) for pre-scan patterns, [05_domain_modules.md](05_domain_modules.md) for abuse cases, [06_crash_forensics.md](06_crash_forensics.md) for Mode B crash proof, and [07_pipeline_prompts.md](07_pipeline_prompts.md) for staged verification).
+When running a **combined** audit, pick **one** primary report schema (usually Production Audit `production_audit.md` for full-repo release gating) and pull in Red Team & Crash Audit files selectively as specialist supplements (e.g., [03_discovery_and_prescan.md](03_discovery_and_prescan.md) for pre-scan patterns, [05_domain_modules.md](05_domain_modules.md) for abuse cases, [06_crash_forensics.md](06_crash_forensics.md) for Mode B crash proof, and [07_pipeline_prompts.md](07_pipeline_prompts.md) for staged verification).

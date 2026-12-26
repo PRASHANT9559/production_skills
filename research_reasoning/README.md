@@ -5,7 +5,7 @@ Modular split of [`Skill_1.md`](../reference/research_reasoning_original.md) (`u
 ## Quick start
 
 - **Complex research / architecture / comparison:** read `01` → `02` (relevant sections) → `03`.
-- **Rapid security audit ("is this code safe", "where can my app be compromised"):** read `01` (§6 Evidence Model) + `02` (§9–§10 Security & Audit Protocol) + `03` (§22–§23). For a full repository audit, prefer `../core/` (Production Audit v2.0) or [`../redteam_crash_audit/`](../redteam_crash_audit/README.md).
+- **Rapid security audit ("is this code safe", "where can my app be compromised"):** read `01` (§6 Evidence Model) + `02` (§9–§10 Security & Audit Protocol) + `03` (§22–§23). For a full repository audit, prefer `../core/` (Production Audit) or [`../redteam_crash_audit/`](../redteam_crash_audit/README.md).
 - **Do not load for trivial questions:** see §21 in [03_quality_loops_and_examples.md](03_quality_loops_and_examples.md).
 
 ## File routing table
@@ -26,7 +26,7 @@ In the modular copies, only two syntax defects from the raw export were fixed wi
 
 The raw unedited source is retained byte-for-byte at [../reference/research_reasoning_original.md](../reference/research_reasoning_original.md).
 
-## Coexistence with Production Audit v2.0 & Red Team & Crash Audit
+## Coexistence with Production Audit & Red Team & Crash Audit
 
 - Use this pack for **adaptive reasoning, deep research, architecture reconstruction, and trade-off decision matrices**.
 - For formal codebase audits, use `../core/` (`production_audit.md`) or [`../redteam_crash_audit/`](../redteam_crash_audit/README.md) (`AUDIT_REPORT.md`) as the primary contract rather than §10's lightweight report format.

@@ -30,7 +30,7 @@ Check policy **before** running any command:
 
 Use this matrix to avoid running irrelevant cloud/CDN/scaling checks on offline apps or skipping critical native/security checks on mobile/hybrid apps. Mark excluded items `N/A` with a one-line reason — never drop them silently.
 
-| Project profile | Universal v2.0 `domain_packs/` | `redteam_crash_audit/` | `enterprise_structure/` | `fullstack_verify/` (13 layers) |
+| Project profile | Universal `domain_packs/` | `redteam_crash_audit/` | `enterprise_structure/` | `fullstack_verify/` (13 layers) |
 | --- | --- | --- | --- | --- |
 | **Offline-only Mobile / Desktop + Native** _(e.g., Flutter + Rust + Kotlin/C++)_ | `A` + `D` + `K` (+ `P`/`Q`/`F`/`E`/`I` if present) | **Recommended** (Mode A+B, Part 3B, M8, Rust/FFI & release crash tables) | `02` (§5.1–5.3) + `04` (§11 calibrated) | **Partial:** `L1`, `L3` (local DB/storage), `L5` (signing/release/packaging), `L7` (CI/builds), `L8` (binary secrets/manifest/intents/FFI), `L12` (crash logs/local diagnostics), `L13` (backup/export/recovery). **Typically `N/A`:** `L2` (if no server), `L4` (if no accounts/auth), `L6`, `L9` (server), `L10` (CDN), `L11` (server scaling) |
 | **Mobile App + Backend / SaaS** | `A` + `B` + `G` + `H` (+ `S`, `K` if offline cache) | **Recommended** (Mode A+B, M1–M7/M9 as matched) | `02` (§5.2–5.4) + `04` | **Full (Part B + Part A server):** `L1–L13` applicable |
