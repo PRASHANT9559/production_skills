@@ -1,9 +1,9 @@
-> **Enterprise Structure Navigation:** Covers Metadata, Intro, **§1–§4** (Core principles, Repo strategy, Root layout, Universal internal layout). Start at [README.md](README.md) · Next: [02_stack_layouts.md](02_stack_layouts.md)
-
 ---
 name: enterprise-project-structure
 description: How real-world professional and enterprise teams design project folder structure, module boundaries, file layout, naming, max lines per file, max files per folder, docs, config, tests, CI/CD and infra. Use this skill whenever the user asks to scaffold, create, review, refactor or reorganize a project, repo, monorepo, workspace, backend, mobile app, web app, CLI, library or microservice, or asks "folder structure kaisa hona chahiye", "project architecture", "production-ready structure", "clean architecture layout", "where should this file go", or "enterprise level setup", even if they never say the word "enterprise". Also use it before generating any multi-file project so the output looks like a real company codebase and not a tutorial demo.
 ---
+
+> **Enterprise Structure Navigation:** Covers Metadata, Intro, **§1–§4** (Core principles, Repo strategy, Root layout, Universal internal layout). Start at [README.md](README.md) · Next: [02_stack_layouts.md](02_stack_layouts.md)
 
 # Enterprise Project Structure
 

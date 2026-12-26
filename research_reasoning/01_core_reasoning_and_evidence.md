@@ -1,9 +1,9 @@
-> **Research & Reasoning Navigation:** Covers Metadata (YAML fenced), **§1–§6** (Mission, Prompt Intelligence, Output Contract, Complexity Routing, Deep Research, Evidence Model). Start at [README.md](README.md) · Next: [02_analysis_security_and_decisions.md](02_analysis_security_and_decisions.md)
-
 ---
 name: universal-ai-research-reasoning
 description: Universal AI skill for adaptive research, reasoning, technical/system analysis, implementation review, trade-off decisions, and security auditing. Use for complex research, architecture design, engineering comparisons, investigations, planning, code/system review, and any request where depth must be inferred from user intent. ALWAYS use this for security audits, vulnerability analysis, penetration-style reviews, or "where can my app be compromised" style requests — even without the words "security audit", e.g. "check my app for weaknesses", "is this code safe", "review this for security issues", "deep analysis karke audit report generate karo".
 ---
+
+> **Research & Reasoning Navigation:** Covers Metadata (YAML fenced), **§1–§6** (Mission, Prompt Intelligence, Output Contract, Complexity Routing, Deep Research, Evidence Model). Start at [README.md](README.md) · Next: [02_analysis_security_and_decisions.md](02_analysis_security_and_decisions.md)
 
 # Universal AI Research & Reasoning Skill 
 

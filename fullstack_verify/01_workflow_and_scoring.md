@@ -1,9 +1,9 @@
-> **Full-Stack Verify Navigation:** Covers Metadata, 13 production layers, Workflow (Steps 0–5 — **note:** includes `BUILD` & `Fix loop`, respect user approval / `AUDIT_ONLY` mode), Scoring & verdict, Tone, Don'ts. Start at [README.md](README.md) · Next: [02_web_verify_prompts.md](02_web_verify_prompts.md)
-
 ---
 name: fullstack-production-verify
 description: Build and verify web apps and mobile/desktop apps against all 13 real production layers (frontend, APIs, database, auth, hosting, cloud, CI/CD, security/RLS, rate limiting, caching/CDN, load balancing/scaling, error tracking/logs, availability/recovery) and generate a final production-readiness report. Use this skill whenever the user wants to build, finish, review, audit, harden, or ship a website, web app, SaaS, backend API, Flutter/Kotlin/Android/iOS/React Native app, or says "production ready", "full stack", "vibe coding", "deploy", "launch", "kya kuch missing hai", or "verify karo" — even if they only mention frontend + backend. AI agents usually stop at frontend + backend; this skill forces the other 11 layers to be built or consciously skipped, then verified with evidence.
 ---
+
+> **Full-Stack Verify Navigation:** Covers Metadata, 13 production layers, Workflow (Steps 0–5 — **note:** includes `BUILD` & `Fix loop`, respect user approval / `AUDIT_ONLY` mode), Scoring & verdict, Tone, Don'ts. Start at [README.md](README.md) · Next: [02_web_verify_prompts.md](02_web_verify_prompts.md)
 
 # Full-Stack Production Verify
 

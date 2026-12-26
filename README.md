@@ -1,6 +1,8 @@
 # Universal Production Audit Pack
 
-A modular, evidence-first engineering audit playbook for AI coding agents and human reviewers. This is a portable Markdown bundle, not an installed skill, executable plugin, or application source code. It supports mobile, desktop, web, backend, native, offline-first, AI, CLI, embedded and other project types.
+A modular, evidence-first engineering audit playbook for AI coding agents and human reviewers. This is a portable Markdown bundle with a lean auto-trigger entry point ([SKILL.md](SKILL.md)) and deterministic verification suite ([evals/README.md](evals/README.md)). It supports mobile, desktop, web, backend, native, offline-first, AI, CLI, embedded and other project types.
+
+> **Context tip:** For auto-triggering or lean token usage, start at **[SKILL.md](SKILL.md)** instead of reading the entire repository. **Do NOT preload `reference/`** (~31% of repo bytes — kept solely as historical backups; can be moved to a separate branch or dropped from `main` since originals are preserved in Git history).
 
 ## Quick start
 

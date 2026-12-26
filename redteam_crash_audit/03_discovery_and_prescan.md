@@ -76,8 +76,8 @@ Run regex/text search where allowed. **These are candidates only, not findings.*
 
 | Category | Patterns / ideas | Why it matters |
 |---|---|---|
-| Hardcoded secrets | `(?i)(api[_-]?key|secret|token|passwd|password|service_role|private[_-]?key)\s*[:=]\s*['"][^'"]{8,}` | Key may be extractable from APK |
-| Known key shapes | `AIza[0-9A-Za-z_-]{35}`, `sk-[A-Za-z0-9]{20,}`, `AKIA[0-9A-Z]{16}`, JWT-shaped strings, `-----BEGIN (RSA|EC)? ?PRIVATE KEY` | Cloud/JWT/private key leak |
+| Hardcoded secrets | `(?i)(api[_-]?key\|secret\|token\|passwd\|password\|service_role\|private[_-]?key)["']?\s*[:=]\s*['"][^'"]{8,}` | Key may be extractable from APK, config, or JSON |
+| Known key shapes | `AIza[0-9A-Za-z_-]{35}`, `sk-[A-Za-z0-9_-]{20,}`, `AKIA[0-9A-Z]{16}`, JWT-shaped strings, `-----BEGIN (RSA\|EC)? ?PRIVATE KEY` | Cloud/OpenAI/Anthropic/JWT/private key leak |
 | Supabase | `service_role` in client code; `create table` without `enable row level security`; policy `using (true)` / `with check (true)` | Poor DB isolation |
 | Firebase | `allow read, write: if true`; public storage bucket rules | Open data/storage |
 | Cleartext | `http://` (not localhost/10.0.2.2), `usesCleartextTraffic="true"` | MITM exposure |
@@ -97,6 +97,16 @@ Run regex/text search where allowed. **These are candidates only, not findings.*
 | Debug leftovers | `kDebugMode` gates on security checks, `TODO: remove`, `// skip auth`, test credentials, `localhost` URLs | Shipped backdoors |
 | Native/FFI | `unsafe {`, `.unwrap()` on external input, `std::mem::transmute`, `from_raw_parts` | Memory safety/panic |
 | Dependencies | pubspec `any`, git dependencies, very old versions | Supply-chain risk; verify versions before claiming vulnerability |
+
+### Copy-paste secret regexes (unescaped, for `rg` / scripts / evals)
+
+```regex
+(?i)(api[_-]?key|secret|token|passwd|password|service_role|private[_-]?key)["']?\s*[:=]\s*['"][^'"]{8,}
+AIza[0-9A-Za-z_-]{35}
+sk-[A-Za-z0-9_-]{20,}
+AKIA[0-9A-Z]{16}
+-----BEGIN (RSA|EC)? ?PRIVATE KEY
+```
 
 ## 3B — Crash candidates
 

@@ -1,0 +1,8 @@
+{
+  "service_name": "eval-demo-app",
+  "api_key": "EVAL_DUMMY_NOT_REAL_1234567890",
+  "openai_key": "sk-proj-EVALDUMMY0000000000000000000000",
+  "anthropic_key": "sk-ant-api03-EVALDUMMY000000000000000000",
+  "safe_label": "production",
+  "timeout_ms": 5000
+}
