@@ -1,6 +1,6 @@
 # Universal AI Research & Reasoning Pack (Modular)
 
-Modular split of [`Skill_1.md`](../reference/research_reasoning_original.md) (`universal-ai-research-reasoning`), packaged inside `Production_Audit/` as an optional adaptive research, reasoning, architecture reconstruction, trade-off decision, and rapid security-review add-on.
+Modular split of [`Skill_1.md`](../reference/research_reasoning_original.md) (`universal-ai-research-reasoning`), packaged in this repository as an optional adaptive research, reasoning, architecture reconstruction, trade-off decision, and rapid security-review add-on.
 
 ## Quick start
 

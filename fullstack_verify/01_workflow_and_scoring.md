@@ -11,7 +11,7 @@ description: Build and verify web apps and mobile/desktop apps against all 13 re
 
 Vibe coding sees full-stack as **2 blocks: Frontend + Backend**. Production reality is **13 layers**. An AI that builds only 2 blocks ships something that demos fine and dies on day 1 (no auth rules, no rate limit, no backups, no logs, no rollback).
 
-This skill makes the agent: **plan all 13 layers → build → verify each with evidence → fix → write a report.**
+This skill makes the agent: **plan all 13 layers → (build only when explicitly authorized) → verify each with evidence → report (and fix only after approval per [`../orchestration/05_global_quality_gate.md`](../orchestration/05_global_quality_gate.md)).**
 
 ## The 13 layers (fixed order)
 
@@ -42,10 +42,10 @@ Then use the matching prompt part of this file:
 - both → use both; shared backend layers (L2–L4, L8–L13) are verified once and cross-referenced.
 
 ### Step 1 — Layer plan (before writing code)
-Create a table with all 13 layers. For each: decision = `BUILD` / `EXISTS` / `N/A (reason)` / `DEFER (risk accepted)`. A layer may never be silently missing. "N/A" and "DEFER" need a one-line reason. Show the table to the user and proceed unless they object.
+Create a table with all 13 layers. For each: decision = `BUILD` / `EXISTS` / `N/A (reason)` / `DEFER (risk accepted)`. A layer may never be silently missing. "N/A" and "DEFER" need a one-line reason. Use the **Project-profile applicability matrix** in [`../orchestration/01_master_router.md`](../orchestration/01_master_router.md) so offline-only apps mark absent server/cloud layers (`L6`, `L9` server, `L10` CDN, `L11` scaling, etc.) as `N/A` instead of failing them. Show the table to the user and proceed unless they object.
 
-### Step 2 — Build
-Implement the feature/project, touching every layer marked `BUILD`. Do not add layers the user's scale doesn't need — right-size (e.g., on one VPS, L11 may be "process supervisor + reverse proxy + documented scale-out path", not a cluster).
+### Step 2 — Build _(only when authorized — skip in `AUDIT_ONLY` / `LAUNCH_VERIFY`)_
+Skip this step during audit or verification runs. Only when the user explicitly requests building/scaffolding or approves edits (`APPROVED: ...`), implement the feature/project, touching every layer marked `BUILD`. Do not add layers the user's scale doesn't need — right-size (e.g., on one VPS, L11 may be "process supervisor + reverse proxy + documented scale-out path", not a cluster).
 
 ### Step 3 — Verify, layer by layer
 For each layer L1…L13, run that layer's **Verify Prompt** from Part A (web) or Part B (app). Rules:
@@ -55,22 +55,23 @@ For each layer L1…L13, run that layer's **Verify Prompt** from Part A (web) or
 4. Never claim a tool ran if it didn't. If the sandbox has no network/device/cloud access, mark `UNVERIFIED` and give the exact command for the user to run.
 5. Each finding gets a severity: `CRITICAL` (data loss, auth bypass, secret leak, no backup), `HIGH`, `MEDIUM`, `LOW`.
 
-### Step 4 — Fix loop
-Fix `CRITICAL` and `HIGH` findings now, re-run the layer's verify prompt, update status. Leave `MEDIUM/LOW` in the report with a recommended fix. Max 2 fix rounds per layer; after that, report it honestly instead of looping.
+### Step 4 — Fix loop _(central approval gate required)_
+**Do not modify source automatically in `AUDIT_ONLY` or `LAUNCH_VERIFY` runs.** Deliver the report first and STOP for explicit approval (`APPROVED: <IDs/severity>` per [`../orchestration/05_global_quality_gate.md`](../orchestration/05_global_quality_gate.md)). Once explicitly approved (or when the user directly authorized a build-and-fix session), fix `CRITICAL` and `HIGH` findings, re-run each affected layer's verify prompt, and update status. Leave `MEDIUM/LOW` in the report with a recommended fix. Max 2 fix rounds per layer; after that, report it honestly instead of looping.
 
 ### Step 5 — Generate the report
 Follow **Part C — Report Template**. Write `PRODUCTION_READINESS_REPORT.md` in the project root (or the user's requested format — if they want Word/PDF, use the docx/pdf skills on top of the same content). Then give the user a short summary in chat: verdict, score, top 3 blockers, what to do next.
 
 ## Scoring and verdict
 
-Per layer: `PASS=1`, `PARTIAL=0.5`, `FAIL=0`, `UNVERIFIED=0`, `N/A` excluded.
-`Readiness % = sum / applicable layers × 100`.
+**Primary (strict) score:** `PASS=1`, `PARTIAL=0`, `FAIL=0`, `UNVERIFIED=0`, `N/A` excluded → `Strict Readiness % = PASS / applicable layers × 100`.
+**Secondary partial-credit view (display only, never primary):** `PARTIAL=0.5` → label explicitly as secondary.
+A high percentage **never** overrides a failed or unverified critical gate. See [`../orchestration/05_global_quality_gate.md`](../orchestration/05_global_quality_gate.md).
 
 | Verdict | Rule |
 |---------|------|
-| **PRODUCTION-READY** | ≥ 90% AND no CRITICAL open AND L3, L4, L8, L13 all PASS |
-| **BETA / SOFT-LAUNCH ONLY** | 70–89%, no open CRITICAL |
-| **NOT READY** | < 70% OR any open CRITICAL OR any of L3/L4/L8/L13 FAIL |
+| **PRODUCTION-READY** | Strict ≥ 90% AND zero open `CRITICAL` or release-blocking `HIGH` AND **all applicable critical/gate layers `PASS`** (not only L3/L4/L8/L13 — also every applicable profile-critical layer such as L1/L2/L5/L7/L9/L12) AND zero material `UNVERIFIED` checks |
+| **BETA / SOFT-LAUNCH ONLY** | 70–89% (or ≥ 90% with non-critical gap/`UNVERIFIED`), no open `CRITICAL`, limited documented risk |
+| **NOT READY** | < 70% OR any open `CRITICAL` OR any applicable core gate (`L3`/`L4`/`L8`/`L13` or profile equivalent) is `FAIL` |
 
 ## Tone
 

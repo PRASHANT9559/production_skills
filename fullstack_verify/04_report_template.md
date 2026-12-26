@@ -7,7 +7,7 @@ Fill every section. Keep findings blunt and evidence-backed. Do not paste secret
 
 ## Report-Generation Prompt (run as the last step)
 
-> Generate `PRODUCTION_READINESS_REPORT.md` from the verification results of this session. Use the template below exactly. Compute the score with the formula in SKILL.md (PASS=1, PARTIAL=0.5, FAIL=0, UNVERIFIED=0, N/A excluded). Apply the verdict rules (including the CRITICAL-layer gate on L3, L4, L8, L13). Every PASS must cite evidence; every FAIL/PARTIAL must have severity, impact, and a concrete fix. List everything that could not be verified here and the exact command/step for the user to verify it. End with a prioritized roadmap. Then give a 5-line chat summary: verdict, score, top 3 blockers, first action, what is UNVERIFIED.
+> Generate `PRODUCTION_READINESS_REPORT.md` from the verification results of this session. Use the template below exactly. Compute the **primary strict score** (PASS=1, PARTIAL=0, FAIL=0, UNVERIFIED=0, N/A excluded) and optionally show PARTIAL=0.5 only as a labeled secondary view. Apply the tightened verdict rules in [01_workflow_and_scoring.md](01_workflow_and_scoring.md) and [`../orchestration/05_global_quality_gate.md`](../orchestration/05_global_quality_gate.md) (all applicable critical/gate layers must PASS, zero open CRITICAL or release-blocking HIGH, zero material UNVERIFIED checks — score alone never earns PRODUCTION-READY). Every PASS must cite evidence; every FAIL/PARTIAL must have severity, impact, and a concrete fix. List everything that could not be verified here and the exact command/step for the user to verify it. End with a prioritized roadmap. Then give a 5-line chat summary: verdict, score, top 3 blockers, first action, what is UNVERIFIED.
 
 ---
 

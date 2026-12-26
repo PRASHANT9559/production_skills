@@ -73,7 +73,6 @@ N --> O{"ACCEPTED?"}
 O -->|No| L
 O -->|Yes| P["FINAL OUTPUT"]
 ```
-O -->|Yes| P["FINAL OUTPUT"] 
 
 ## Activation 
 

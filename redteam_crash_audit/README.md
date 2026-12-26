@@ -1,6 +1,6 @@
 # Red Team & Crash Forensics Audit Pack (Modular) — v1.0-hybrid
 
-Modular split of [`AEGIS_UNIVERSAL_HYBRID_AUDIT_PROMPT.md`](../reference/redteam_crash_audit_original.md) (merged from `UNIVERSAL_FLUTTER_RED_TEAM_AUDIT_PROMPT.md` + `REDTEAM_AUDIT_PROMPT.md` / AEGIS-RT), packaged inside `Production_Audit/` without modifying the Universal Production Audit v2.0 core.
+Modular split of [`AEGIS_UNIVERSAL_HYBRID_AUDIT_PROMPT.md`](../reference/redteam_crash_audit_original.md) (merged from `UNIVERSAL_FLUTTER_RED_TEAM_AUDIT_PROMPT.md` + `REDTEAM_AUDIT_PROMPT.md` / AEGIS-RT), packaged in this repository without modifying the Universal Production Audit v2.0 core.
 
 This add-on provides **Flutter/Dart-focused defensive red-team review**, **Mode B trace-driven & static crash forensics**, **deterministic regex pre-scan candidates**, **an Evidence Gate**, **conditional abuse-case domain modules (M1–M11)**, and **a staged JSON pipeline (Stages 0–6)** suitable for both full coding agents and small local models (3B–7B).
 
@@ -10,11 +10,11 @@ Pick the run mode that matches your task:
 
 ### 1. Full hybrid audit (Mode A+B — default for a repository)
 
-> Read `Production_Audit/redteam_crash_audit/README.md`, then read files `01`–`04`, `06`, and `08`–`10` in `Production_Audit/redteam_crash_audit/`. Activate only the matching domain modules in `05_domain_modules.md`. Execute in audit-only mode against the actual project root, enforcing the Evidence Gate (`01`) and rules E1–E13 (`02`). Save the consolidated report as `AUDIT_REPORT.md`. Do not modify application source, dependencies, configuration, or data.
+> Read `redteam_crash_audit/README.md`, then read files `01`–`04`, `06`, and `08`–`10` in `redteam_crash_audit/`. Activate only the matching domain modules in `05_domain_modules.md`. Execute in audit-only mode against the actual project root, enforcing the Evidence Gate (`01`) and rules E1–E13 (`02`). Save the consolidated report as `AUDIT_REPORT.md`. Do not modify application source, dependencies, configuration, or data.
 
 ### 2. Crash-only forensics (Mode B)
 
-> Read `Production_Audit/redteam_crash_audit/01_operating_config_and_pipeline.md`, `02_auditor_contract_and_rubrics.md`, `03_discovery_and_prescan.md` (Section 3B), `06_crash_forensics.md`, `08_execution_workflow.md` (Phases 4–6), `09_report_template.md`, and `10_remediation_and_quality_gate.md`. If a crash log / stack trace is provided, treat it as authoritative over static guesses.
+> Read `redteam_crash_audit/01_operating_config_and_pipeline.md`, `02_auditor_contract_and_rubrics.md`, `03_discovery_and_prescan.md` (Section 3B), `06_crash_forensics.md`, `08_execution_workflow.md` (Phases 4–6), `09_report_template.md`, and `10_remediation_and_quality_gate.md`. If a crash log / stack trace is provided, treat it as authoritative over static guesses.
 
 ### 3. Small local model / deterministic pipeline (3B–7B, Stages 0–6)
 
@@ -46,7 +46,7 @@ The original prompt (AEGIS-UNIVERSAL) was written for a restricted phone/Termux 
 
 ## Coexistence with Universal Production Audit Pack v2.0
 
-Keep `Production_Audit` v2.0 (`core/01–05`, `modules/01–10`, `domain_packs/A–T`) and `redteam_crash_audit/` cleanly separated — do **not** mix their schemas or totals inside one report without an explicit mapping table.
+Keep Universal Production Audit v2.0 (`core/01–05`, `modules/01–10`, `domain_packs/A–T`) and `redteam_crash_audit/` cleanly separated — do **not** mix their schemas or totals inside one report without mapping through [`../orchestration/03_unified_evidence_schema.md`](../orchestration/03_unified_evidence_schema.md).
 
 | Aspect | Production Audit v2.0 (`../core/`) | Red Team & Crash Audit (`./`) |
 | --- | --- | --- |

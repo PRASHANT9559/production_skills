@@ -1,6 +1,6 @@
 # Enterprise Project Structure Pack (Modular)
 
-Modular split of [`SKILL.md`](../reference/enterprise_structure_original.md) (`enterprise-project-structure`), packaged inside `Production_Audit/` as an optional design & structure-review add-on without modifying Universal Production Audit v2.0 core files.
+Modular split of [`SKILL.md`](../reference/enterprise_structure_original.md) (`enterprise-project-structure`), packaged in this repository as an optional design & structure-review add-on without modifying Universal Production Audit v2.0 core files.
 
 Use this pack whenever scaffolding, reviewing, refactoring, or reorganizing a repository, monorepo, workspace, backend, mobile app, web app, CLI, library, or microservice — including checking hard limits on file length and folder grouping.
 

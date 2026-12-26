@@ -77,14 +77,19 @@ Use this pipeline when running a local model or when you want deterministic evid
 // Reference shape only — not a runnable audit tool and not part of app code.
 // If repository policy forbids running scripts, use the same checks manually.
 class EvidenceGate {
-  static bool pass(Finding f, Map<String, String> files) {
-    final src = files[f.file];
-    if (src == null) return false;                         // invented file
-    final lines = src.split('\n');
-    if (f.lineStart < 1 || f.lineEnd > lines.length) return false; // bad range
-    final real = lines.sublist(f.lineStart - 1, f.lineEnd).join('\n');
+  static bool pass(Finding f, Map<String, String> files, {int maxSpanLines = 200}) {
     String normalize(String s) => s.replaceAll(RegExp(r'\s+'), ' ').trim();
-    return normalize(real).contains(normalize(f.snippet)); // must be verbatim
+    final key = f.file.replaceAll('\\', '/').replaceFirst(RegExp(r'^\./'), '').trim();
+    if (key.isEmpty || key.startsWith('/') || key.split('/').contains('..')) return false;
+    final src = files[key];
+    if (src == null) return false;                         // invented or unmapped file
+    final lines = src.replaceAll('\r\n', '\n').replaceAll('\r', '\n').split('\n');
+    if (f.lineStart < 1 || f.lineEnd < f.lineStart || f.lineEnd > lines.length) return false;
+    if ((f.lineEnd - f.lineStart + 1) > maxSpanLines) return false;
+    final snippetNorm = normalize(f.snippet);
+    if (snippetNorm.isEmpty) return false;                 // reject empty/whitespace bypass
+    final realNorm = normalize(lines.sublist(f.lineStart - 1, f.lineEnd).join('\n'));
+    return realNorm.isNotEmpty && realNorm.contains(snippetNorm); // must be verbatim
   }
 }
 ```

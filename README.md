@@ -74,18 +74,30 @@ For Flutter + Rust + Kotlin/C++ offline apps: A + D + K, plus P/Q/F/E if relevan
 
 The byte-for-byte original backups are retained for historical reference in `reference/`: [original_prompt.md](reference/original_prompt.md), [redteam_crash_audit_original.md](reference/redteam_crash_audit_original.md), [enterprise_structure_original.md](reference/enterprise_structure_original.md), [research_reasoning_original.md](reference/research_reasoning_original.md), and [fullstack_verify_original.md](reference/fullstack_verify_original.md). Do NOT execute them as second instruction sets; the modular packs supersede them.
 
+## Master integration layer (`orchestration/`)
+
+For multi-pack runs (or any combined audit/verification/architecture task), **start with `orchestration/01–05`** so every pack shares one router, one evidence schema, one precedence ladder, and one approval/release gate — no duplicate audits and no conflicting rules.
+
+| Orchestration file | Purpose |
+| --- | --- |
+| [01 master router](orchestration/01_master_router.md) | Request/mode classifier, project-profile applicability matrix (incl. offline-only Flutter + Rust + Kotlin/C++ preset) |
+| [02 cross-pack coordination](orchestration/02_cross_pack_coordination.md) | Execution order, single-owner zero-duplication map, shared workspace & resume |
+| [03 unified evidence schema](orchestration/03_unified_evidence_schema.md) | Canonical finding record, severity (`P0–P3`/`INFO`) & evidence-status mapping, unified Evidence Gate |
+| [04 conflict resolution](orchestration/04_conflict_resolution.md) | Precedence ladder and exact resolutions for known cross-pack tensions |
+| [05 global quality gate](orchestration/05_global_quality_gate.md) | Central mandatory approval gate across ALL packs + strict release verdict criteria |
+
 ## Optional add-on skill packs
 
-Keep these separate from the default `core/01–05` reading list unless activated for the task, so universal audits stay lean and schemas never collide.
+Keep these separate from the default `core/01–05` reading list unless routed by [orchestration/01_master_router.md](orchestration/01_master_router.md), so universal audits stay lean and schemas never collide.
 
 | Pack | When to activate | Mode / deliverable | Notes |
 | --- | --- | --- | --- |
-| [Red Team & Crash Audit](redteam_crash_audit/README.md) | Flutter/Dart red-team security, Mode B crash forensics, deterministic regex pre-scan, abuse-case modules M1–M11, 3B–7B JSON pipeline | Audit only (`AUDIT_REPORT.md`) | `Critical–Info`; NextGen/Termux rule preserved as configurable policy |
-| [Enterprise Project Structure](enterprise_structure/README.md) | Scaffolding, refactoring, repo/monorepo layout reviews, file-size & max-4-related-files hard limits | Design / review (no auto-moves in `AUDIT_ONLY`) | Complements modules `01` & `02` (T012–T014) |
+| [Red Team & Crash Audit](redteam_crash_audit/README.md) | Flutter/Dart red-team security, Mode B crash forensics, deterministic regex pre-scan, abuse-case modules M1–M11, 3B–7B JSON pipeline | Audit only (`AUDIT_REPORT.md`) | `Critical–Info`; hardened Evidence Gate; NextGen/Termux rule configurable |
+| [Enterprise Project Structure](enterprise_structure/README.md) | Scaffolding, refactoring, repo/monorepo layout reviews, calibrated file-size & folder-grouping limits | Design / review (no auto-moves in `AUDIT_ONLY`) | Complements modules `01` & `02` (T012–T014); tier-calibrated defaults |
 | [Universal Research & Reasoning](research_reasoning/README.md) | Deep research, architecture reconstruction, trade-off decision matrices, rapid conceptual security reviews | Adaptive analysis | Use `core/` or `redteam_crash_audit/` for formal repo audits instead of §10's brief report |
-| [Full-Stack Production Verify](fullstack_verify/README.md) | 13-layer launch verification (web/app/both: hosting, cloud, CI/CD, RLS, rate limits, CDN, scaling, logs, backups/DR) | **Includes Build/Fix loop** (`PRODUCTION_READINESS_REPORT.md`) | **Disable Steps 2 & 4 in `AUDIT_ONLY` mode**; gate on L3, L4, L8, L13 |
+| [Full-Stack Production Verify](fullstack_verify/README.md) | 13-layer launch verification (web/app/both: hosting, cloud, CI/CD, RLS, rate limits, CDN, scaling, logs, backups/DR) | `LAUNCH_VERIFY` (`PRODUCTION_READINESS_REPORT.md`) | Obeys central approval gate (Steps 2 & 4 disabled unless approved); applicability matrix + strict gate |
 
-Do not mix report schemas (`production_audit.md`, `AUDIT_REPORT.md`, `PRODUCTION_READINESS_REPORT.md`), severity scales, or scores across packs without an explicit mapping table — see each add-on's `README.md`.
+Map cross-pack findings, severities, and verdicts through [orchestration/03_unified_evidence_schema.md](orchestration/03_unified_evidence_schema.md) and [orchestration/05_global_quality_gate.md](orchestration/05_global_quality_gate.md) — never mix unmapped totals across packs.
 
 ## What success means
 

@@ -2,9 +2,7 @@
 
 ## 11. Hard limits: file size and folder grouping
 
-These are **rules, not suggestions**. Follow them whenever you create or edit
-code. Goal: any file can be understood in one read, and any change touches one
-small, obvious place.
+These are **strong default limits calibrated by project tier** (see §11.4 and [`../orchestration/04_conflict_resolution.md`](../orchestration/04_conflict_resolution.md)). Follow them whenever you create or edit code unless project policy or complexity-tier calibration justifies different thresholds. Goal: any file can be understood in one read, and any change touches one small, obvious place.
 
 ### 11.1 Max code per file
 
@@ -113,11 +111,18 @@ Same rule in other stacks:
    Do not silently reorganize unrelated files. Propose a separate refactor step for the rest,
    keeping the build green at each step.
 
-### 11.4 Project-specific overrides
+### 11.4 Complexity-tier calibration & project-specific overrides
 
-These numbers are defaults. If the project or the user defines its own limits (in
-`CONTRIBUTING.md`, `AGENTS.md`, lint config, or in conversation), **their numbers win**.
-Keep the rule shape (file limit + group-into-folder), change only the thresholds.
+These numbers are **defaults**, not blind rigid blockers. Match thresholds to project complexity and team size, and always honor explicit repo overrides (`CONTRIBUTING.md`, `AGENTS.md`, lint config, or user instructions):
+
+| Tier | Source file soft / hard | Folder grouping default | Notes |
+| --- | --- | --- | --- |
+| **Solo / Prototype** | 300 / 450 lines | Split at ~6+ related files | Optimize for velocity; still avoid true god files |
+| **Standard Product** _(default)_ | 200 / 300 lines (UI: 150 / 250) | Max 4 related files loose | Balanced default used in §11.1–11.2 |
+| **Enterprise / Multi-team** | 150 / 250 lines | Max 4 related files loose | Strict ownership, parallel PR hygiene |
+
+- **Idiomatic exceptions:** cohesive state machines, exhaustive `match`/`switch` handlers, platform adapters, and single-module Rust/Go files that lose clarity if artificially sliced may exceed the soft target when documented.
+- **Audit severity:** in `AUDIT_ONLY` reviews, exceeding default line/grouping limits alone is a **`P2`/`P3` maintainability finding** (only when concrete comprehension, churn, or coupling risk is shown) — never a `P0`/`P1` release blocker.
 
 ---
 
