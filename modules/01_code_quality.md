@@ -1,6 +1,6 @@
 # Module 01 — Code quality and maintainability
 
-Read core 01–05, your task assignment, the project profile and relevant activated domain packs. Apply each topic to all appropriate files and features. Use the criteria to instantiate atomic checks before grading; mark irrelevant checks N/A with reason. For runtime claims static evidence alone is insufficient. Submit findings and sanitized evidence using core 04 and template 03. Do not modify source.
+Read core 01–05, your task assignment, the project profile and relevant activated domain packs. Apply each topic to all appropriate files and features. Use the criteria to instantiate atomic checks before grading; mark irrelevant checks N/A with reason. For runtime claims static evidence alone is insufficient. Submit findings and sanitized evidence using core 04 and template 03. Do not modify source. For detailed design, implementation, refactoring or targeted quality-improvement guidance, selectively read [Code Quality Engineering Engine](../code_quality_engine/README.md). It supplements T001–T010 without creating duplicate checks; this audit module remains read-only and fixes require explicitly authorized scope.
 
 ## T001 — Code quality analysis
 

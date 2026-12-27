@@ -88,6 +88,10 @@ For multi-pack runs (or any combined audit/verification/architecture task), **st
 | [04 conflict resolution](orchestration/04_conflict_resolution.md) | Precedence ladder and exact resolutions for known cross-pack tensions |
 | [05 global quality gate](orchestration/05_global_quality_gate.md) | Central mandatory approval gate across ALL packs + strict release verdict criteria |
 
+## Code quality engineering supplement
+
+For explicitly authorized feature implementation, bug fixes, refactoring and performance improvements, route through [code_quality_engine/README.md](code_quality_engine/README.md). It adds ten focused engineering modules for code generation, algorithms, low-resource execution, language-specific quality, error handling, regression testing, self-review and change acceptance. Load only the needed modules. In audit-only mode, use them for diagnosis and recommendations without edits; all findings and the final release verdict remain under the existing canonical schema/gate. No paid model, extra hosted API or new dependency is required. The optional evaluation protocol measures the same model with and without the supplement; no LLM accuracy result is claimed.
+
 ## Optional add-on skill packs
 
 Keep these separate from the default `core/01–05` reading list unless routed by [orchestration/01_master_router.md](orchestration/01_master_router.md), so universal audits stay lean and schemas never collide.

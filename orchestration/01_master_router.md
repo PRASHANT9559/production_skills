@@ -16,7 +16,7 @@ Determine **exactly one** primary mode before loading worker packs:
 | `DESIGN` | "scaffold plan", "ideal folder structure", "architecture blueprint" | No (unless user explicitly asked to create files) | `research_reasoning/` + `enterprise_structure/` | Tree, ADRs, dependency rules |
 | `AUDIT_ONLY` **(default)** | "audit repo", "production ready?", "security check", "crash analysis" | **No — STOP at report** | `core/` + applicable `modules/`, `domain_packs/`, + selective add-ons | `production_audit.md` |
 | `LAUNCH_VERIFY` | "pre-launch check", "verify 13 layers", "deployment readiness" | **No — STOP at report** unless approved | `fullstack_verify/` (+ `core/` / `redteam_crash_audit/` as needed) | `PRODUCTION_READINESS_REPORT.md` (or unified `production_audit.md`) |
-| `BUILD_WITH_APPROVAL` | Explicit `APPROVED: <IDs/scope>` or direct build request with authorized scope | **Yes — strictly scoped to approval** | `enterprise_structure/` + target pack (`fullstack_verify/` Steps 2 & 4 after approval) | Changes + re-verification summary |
+| `BUILD_WITH_APPROVAL` | Explicit `APPROVED: <IDs/scope>` or direct build/refactor/optimization request with authorized scope | **Yes — strictly scoped to approval** | `enterprise_structure/` + [code_quality_engine/README.md](../code_quality_engine/README.md) + target pack (`fullstack_verify/` Steps 2 & 4 after approval) | Changes + re-verification summary |
 
 ## 2. Environment & execution-policy detection
 
@@ -52,6 +52,10 @@ Use this matrix to avoid running irrelevant cloud/CDN/scaling checks on offline 
 5. Supplement with `fullstack_verify/03_app_verify_prompts.md` **only** for applicable layers (`L1`, `L3` local, `L5` signing/AAB/ABI, `L7`, `L8` APK/FFI/permissions, `L12`, `L13` local backup/kill-switch if remote config exists). Mark cloud/CDN/server-scaling layers `N/A` with a one-line offline-only justification.
 6. Emit **one** consolidated report (`production_audit.md`) using the unified schema in [03_unified_evidence_schema.md](03_unified_evidence_schema.md) and gate in [05_global_quality_gate.md](05_global_quality_gate.md).
 
-## 5. Escalation rule
+## 5. Code quality engineering supplement
+
+For code-quality improvement, bug fixing, refactoring or optimization, load [code_quality_engine/README.md](../code_quality_engine/README.md) and its applicable modules after classifying the existing mode. A request for a review or plan is not authorization to edit. In AUDIT_ONLY or LAUNCH_VERIFY use only analysis and recommendations, then STOP. For BUILD_WITH_APPROVAL use the change-level acceptance gate and actual tests; never override the central approval or release gate. For offline-first/native projects load only matching language sections and resource checks. Preserve canonical check ownership and avoid duplicate findings.
+
+## 6. Escalation rule
 
 If a user's request is trivial (single-line lookup, small syntax fix), do **not** load this orchestration stack or the audit packs — answer directly (matching `research_reasoning/03_quality_loops_and_examples.md` §21).
